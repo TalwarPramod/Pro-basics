@@ -1,15 +1,15 @@
 package com.retail.order.entity;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "orders")
@@ -17,21 +17,33 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Order {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(length = 255)
+    private String name;
+
+    @Column(length = 100)
+    private String type;
+
+    @Column(length = 50)
+    private String status;
+
+    @Column(name = "iscompleted", nullable = false)
+    private Boolean completed = false;
     
-    @NotBlank(message = "Customer name is required")
-    @Column(nullable = false)
-    private String customerName;
+    @Column(name = "ordered_date")
+    private LocalDate orderedDate;
     
-    @NotNull(message = "Total amount is required")
-    @Positive(message = "Total amount must be positive")
-    @Column(nullable = false)
-    private BigDecimal totalAmount;
+    @Column(name = "total_payment")
+    private BigDecimal totalPayment;
     
-    @NotNull(message = "Order date is required")
-    @Column(nullable = false)
-    private LocalDate orderDate;
+    @Column(name = "gst")
+    private BigDecimal gst;
+    
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "food", columnDefinition = "jsonb")
+    private List<String> food;
 }
